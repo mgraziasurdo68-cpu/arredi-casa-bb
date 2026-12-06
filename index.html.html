@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="it"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Luxury Furniture Sale - Casa Privata &amp; B&amp;B</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 30px;
+            background-color: #f4f4f4;
+        }
+        .container {
+            background: #fff;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        .admin-toolbar {
+            background: #1a1a1a;
+            color: #fff;
+            border: 2px solid #d4af37;
+            border-radius: 8px;
+            padding: 18px 22px;
+            margin-bottom: 25px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+        }
+        .admin-toolbar-text {
+            font-size: 0.95rem;
+            line-height: 1.4;
+        }
+        .admin-toolbar-text strong {
+            color: #d4af37;
+            display: block;
+            font-size: 1.05rem;
+            margin-bottom: 4px;
+        }
+        .export-clean-btn {
+            background-color: #25d366;
+            color: #fff;
+            border: none;
+            border-radius: 6px;
+            padding: 12px 22px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            white-space: nowrap;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.25);
+        }
+        .export-clean-btn:hover {
+            background-color: #1ebd5a;
+        }
+        .header-bar {
+            background-color: #1a1a1a;
+            color: #d4af37;
+            padding: 15px 25px;
+            border-radius: 6px;
+            margin-bottom: 25px;
+            font-size: 0.95rem;
+            letter-spacing: 1.5px;
+            font-weight: bold;
+            text-align: center;
+        }
+        .badge-container {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .badge {
+            display: inline-block;
+            background-color: #f7f3e8;
+            color: #8c734b;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: bold;
+            margin: 3px;
+            border: 1px solid #e6dcbe;
+        }
+        h1 {
+            color: #1a1a1a;
+            font-size: 2.2rem;
+            text-align: center;
+            margin: 20px 0 10px 0;
+            letter-spacing: 1px;
+        }
+        .subtitle {
+            text-align: center;
+            color: #666;
+            font-size: 1.15rem;
+            margin-bottom: 35px;
+        }
+        .price-box {
+            background-color: #1a1a1a;
+            color: #d4af37;
+            padding: 25px;
+            border-radius: 8px;
+            text-align: center;
+            border: 2px solid #d4af37;
+            margin-bottom: 15px;
+        }
+        .price-box h2 {
+            margin: 0;
+            font-size: 1.3rem;
+            letter-spacing: 1px;
+        }
+        .price-box .amount {
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin-top: 8px;
+        }
+        .note-text {
+            text-align: center;
+            color: #666;
+            font-size: 0.95rem;
+            font-style: italic;
+            margin-bottom: 35px;
+        }
+        .warning-box {
+            background-color: #fdfcf8;
+            border: 1px solid #e2dcd5;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 35px;
+        }
+        .warning-title {
+            font-weight: bold;
+            color: #1a1a1a;
+            margin-bottom: 10px;
+            font-size: 1.05rem;
+        }
+        .catalog-box {
+            border: 2px dashed #8c734b;
+            background-color: #fcfbfa;
+            border-radius: 8px;
+            padding: 25px;
+            text-align: center;
+            margin-bottom: 35px;
+        }
+        .catalog-box h4 {
+            margin: 0 0 10px 0;
+            font-size: 1.15rem;
+            color: #1a1a1a;
+        }
+        .section-header {
+            border-bottom: 2px solid #d4af37;
+            padding-bottom: 8px;
+            margin: 40px 0 20px 0;
+        }
+        .section-header h3 {
+            margin: 0;
+            font-size: 1.3rem;
+            letter-spacing: 1px;
+            color: #1a1a1a;
+        }
+        .zone-subheader {
+            margin: 28px 0 12px 0;
+            padding-bottom: 6px;
+            border-bottom: 1px solid #e6dcbe;
+            color: #1a1a1a;
+            font-size: 1.1rem;
+            font-weight: bold;
+        }
+        .content-card {
+            background-color: #faf9f5;
+            border: 1px solid #e9e4dc;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+        .content-card h4 {
+            margin-top: 0;
+            color: #b78103;
+            font-size: 1.1rem;
+        }
+        ul {
+            margin: 0;
+            padding-left: 20px;
+        }
+        li {
+            margin-bottom: 8px;
+            color: #444;
+        }
+        .grid-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 15px;
+            margin-top: 12px;
+            margin-bottom: 25px;
+            min-height: 120px;
+            padding: 10px;
+            border-radius: 8px;
+            border: 2px dashed transparent;
+            transition: border-color 0.2s, background-color 0.2s;
+        }
+        .grid-gallery.drag-over {
+            border-color: #d4af37;
+            background-color: #fffdf5;
+        }
+        .photo-card {
+            background-color: #faf9f5;
+            border: 1px solid #e9e4dc;
+            border-radius: 8px;
+            padding: 12px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            cursor: grab;
+        }
+        .photo-card:active {
+            cursor: grabbing;
+            opacity: 0.7;
+        }
+        .img-preview {
+            max-width: 100%;
+            max-height: 210px;
+            border-radius: 6px;
+            display: block;
+            object-fit: cover;
+            border: 1px solid #ddd;
+            cursor: zoom-in;
+            transition: transform 0.15s ease;
+        }
+        .photo-card .img-preview:hover {
+            transform: scale(1.02);
+        }
+        .move-controls {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+            justify-content: center;
+            margin-top: 10px;
+            width: 100%;
+        }
+        .move-btn {
+            background: #f2ebd9;
+            color: #5c4928;
+            border: 1px solid #dcd1b2;
+            border-radius: 4px;
+            padding: 4px 8px;
+            font-size: 0.78rem;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .move-btn:hover {
+            background: #e6dcbe;
+        }
+        .move-btn.active-zone {
+            background: #d4af37;
+            color: #1a1a1a;
+            border-color: #b78103;
+        }
+        .contact-box {
+            margin-top: 45px;
+            padding: 30px;
+            background-color: #fff9e6;
+            border: 2px solid #d4af37;
+            border-radius: 8px;
+        }
+        .contact-box h3 {
+            margin-top: 0;
+            color: #1a1a1a;
+            text-transform: uppercase;
+            font-size: 1.2rem;
+            letter-spacing: 1px;
+        }
+        .whatsapp-btn {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 12px 24px;
+            background-color: #25d366;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: bold;
+            font-size: 1.05rem;
+            transition: background-color 0.2s;
+        }
+        .whatsapp-btn:hover {
+            background-color: #1ebd5a;
+        }
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background-color: #1a1a1a;
+            color: #d4af37;
+            padding: 15px 25px;
+            border-radius: 8px;
+            border: 1px solid #d4af37;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            font-weight: bold;
+            display: none;
+            z-index: 9999;
+        }
+        .lightbox-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.88);
+            z-index: 10000;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        .lightbox-box {
+            position: relative;
+            max-width: 92vw;
+            max-height: 90vh;
+            text-align: center;
+        }
+        .lightbox-close {
+            position: absolute;
+            top: -42px;
+            right: 0;
+            background: #fff;
+            color: #1a1a1a;
+            border: none;
+            border-radius: 6px;
+            padding: 6px 14px;
+            font-size: 0.95rem;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .lightbox-img {
+            max-width: 92vw;
+            max-height: 85vh;
+            object-fit: contain;
+            border-radius: 8px;
+            background: #111;
+            display: block;
+            margin: 0 auto;
+        }
+        @media print {
+            .admin-toolbar, .move-controls, .lightbox-overlay {
+                display: none !important;
+            }
+            body {
+                background: #fff;
+                padding: 0;
+            }
+            .container {
+                box-shadow: none;
+                padding: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- BARRA DI ORGANIZZAZIONE (VERRÀ RIMOSSA NEL FILE FINALE ESPORTATO) -->
+        
+
+        <!-- BARRA SUPERIORE -->
+        <div class="header-bar">
+            • LUXURY FURNITURE SALE – CASA PRIVATA &amp; B&amp;B
+        </div>
+
+        <!-- BADGE TITOLO -->
+        <div class="badge-container">
+            <div class="badge">VENDITA IN BLOCCO DA PRIVATO</div>
+            <div class="badge">IDEALE PER CASA, VILLA O B&amp;B</div>
+        </div>
+
+        <h1>ARREDI ARTIGIANALI D'AUTORE PER CASA O B&amp;B</h1>
+        <p class="subtitle">Pietra Leccese scolpita a mano • Paglia di Vienna autentica • Letti Sommier igienici su ruote</p>
+
+        <!-- PREZZO -->
+        <div class="price-box">
+            <h2>PREZZO UNICO PER L'INTERO LOTTO:</h2>
+            <div class="amount">€ 6.500</div>
+        </div>
+        <p class="note-text">Valore commerciale originale oltre € 14.000 — Adatti all'arredo completo di una casa privata, villa o struttura ricettiva</p>
+
+        <!-- LOGISTICA -->
+        <div class="warning-box">
+            <div class="warning-title">⚠️ Modalità di Visione &amp; Logistica Importante</div>
+            <p style="margin: 0 0 10px 0; color: #444;">Gli arredi si trovano attualmente imballati e stoccati in un <strong>deposito custodito</strong>, pertanto <strong>NON sono visionabili di persona</strong> prima dell'acquisto. È possibile esaminare ogni dettaglio esclusivamente tramite la galleria fotografica completa ad alta risoluzione allegata.</p>
+            <p style="margin: 0; color: #444;">🚚 Trasporto e ritiro a cura ed esclusivo carico dell'acquirente.</p>
+        </div>
+
+        <!-- BOX SGUARDO D'INSIEME (CATALOGO GENERALE) -->
+        <div class="catalog-box">
+            <h4>📖 Sguardo d'Insieme (Catalogo Generale)</h4>
+            <p style="margin: 0 0 15px 0; color: #555; font-size: 0.95rem;">Anteprima visuale del catalogo riassuntivo del lotto arredi:</p>
+            <img id="catalogPreview" class="img-preview" src="catalogo-generale.jpg" alt="Catalogo Generale Mobili Ex B&amp;B" style="max-width: 100%; height: auto; max-height: 480px; object-fit: contain; margin: 0 auto 15px auto; display: block;" onerror="this.onerror=null; this.src='catalogo-generale.jpg';">
+        </div>
+
+        <!-- PRESTIGIO ARTIGIANALE -->
+        <div class="section-header">
+            <h3>PRESTIGIO ARTIGIANALE &amp; DETTAGLI</h3>
+        </div>
+        <p style="color: #555; margin-bottom: 20px;">Collezione esclusiva di mobili realizzati su misura da maestri artigiani. Perfetti per arredare con eleganza raffinata una casa privata, una villa, una casa vacanze o un B&amp;B di alto livello. Ogni pezzo unisce il calore della tradizione e la resistenza dei materiali nobili:</p>
+
+        <div class="content-card">
+            <h4>▲ Autentica Pietra Leccese</h4>
+            <p style="margin: 0; color: #555;">Basamenti scolpiti a mano per tavolini da salotto e applique con intagli geometrici che diffondono una luce calda e d'atmosfera.</p>
+        </div>
+
+        <div class="content-card">
+            <h4>🌾 Paglia di Vienna Autentica</h4>
+            <p style="margin: 0; color: #555;">Intarsi realizzati a mano sulle ante degli armadi, delle scrivanie e nelle sedute classiche stile Thonet.</p>
+        </div>
+
+        <!-- INVENTARIO -->
+        <div class="section-header">
+            <h3>INVENTARIO COMPLETO DEL LOTTO</h3>
+        </div>
+
+        <div class="content-card">
+            <h4 style="color: #1a1a1a;">🛌 ZONA NOTTE</h4>
+            <ul>
+                <li><strong>1x Matrimoniale Sommier + 2x Materassi:</strong> Con ruote professionali e freno. Divisibile in 2 singoli.</li>
+                <li><strong>1x Singolo Sommier + 1x Materasso:</strong> Con ruote per agevolare pulizia.</li>
+                <li><strong>2x Armadi:</strong> A 2 ante in Paglia di Vienna.</li>
+                <li><strong>4x Comodini:</strong> Artigianali con piano in vetro protettivo.</li>
+                <li><strong>6x Reggivaligia:</strong> Pieghevoli in legno.</li>
+                <li><strong>2x Specchi:</strong> Da parete coordinati.</li>
+            </ul>
+        </div>
+
+        <div class="content-card">
+            <h4 style="color: #1a1a1a;">💻 STUDIO &amp; TECH</h4>
+            <ul>
+                <li><strong>3x Scrivanie Artigianali:</strong> Piano in vetro protettivo. Ante in Paglia di Vienna.</li>
+                <li>Frigobar Electroline integrato.</li>
+                <li>Cassaforte digitale di sicurezza incorporata.</li>
+            </ul>
+        </div>
+
+        <div class="content-card">
+            <h4 style="color: #1a1a1a;">🛋️ LIVING &amp; ACCESSORIES</h4>
+            <ul>
+                <li><strong>3x Tavolini Pietra Leccese:</strong> Con vetro e nicchia decorativa.</li>
+                <li><strong>6x Applique a muro:</strong> In Pietra Leccese scolpita.</li>
+                <li><strong>6x Sedie Thonet:</strong> Classiche.</li>
+            </ul>
+        </div>
+
+        <!-- GALLERIA FOTOGRAFICA SUDDIVISA PER ZONE -->
+        <div class="section-header" id="galleria">
+            <h3>GALLERIA FOTOGRAFICA SUDDIVISA PER ZONE</h3>
+        </div>
+        <p style="color: #666; margin-bottom: 10px;">Esplora gli arredi organizzati per ambiente (clicca su qualsiasi foto per ingrandirla):</p>
+
+        <h4 class="zone-subheader">🛌 ZONA NOTTE</h4>
+        <div class="grid-gallery" id="galleryZonaNotte" data-zone="notte"><div class="photo-card" data-num="2" style="cursor: default;">
+                <img class="img-preview" src="2.jpeg" alt="Dettaglio arredo" onerror="this.onerror=function(){this.closest('.photo-card').remove();}; this.src='2.jpeg';">
+                
+            </div><div class="photo-card" data-num="4" style="cursor: default;">
+                <img class="img-preview" src="4.jpeg" alt="Dettaglio arredo" onerror="this.onerror=function(){this.closest('.photo-card').remove();}; this.src='4.jpeg';">
+                
+            </div><div class="photo-card" data-num="6" style="cursor: default;">
+                <img class="img-preview" src="6.jpeg" alt="Dettaglio arredo" onerror="this.onerror=function(){this.closest('.photo-card').remove();}; this.src='6.jpeg';">
+                
+            </div><div class="photo-card" data-num="20" style="cursor: default;">
+                <img class="img-preview" src="20.jpeg" alt="Dettaglio arredo" onerror="this.onerror=function(){this.closest('.photo-card').remove();}; this.src='20.jpeg';">
+                
+            </div><div class="photo-card" data-num="21" style="cursor: default;">
+                <img class="img-preview" src="21.jpeg" alt="Dettaglio arredo" onerror="this.onerror=function(){this.closest('.photo-card').remove();}; this.src='21.jpeg';">
+                
+            </div><div class="photo-card" data-num="32" style="cursor: default;">
+                <img class="img-preview" src="32.jpg" alt="Dettaglio arredo" onerror="this.onerror=function(){this.closest('.photo-card').remove();}; this.src='32.jpeg';">
+                
+            </div><div class="photo-card" data-num="34" style="cursor: default;">
+                <img class="img-preview" src="34.jpg" alt="Dettaglio arredo" onerror="this.onerror=function(){this.closest('.photo-card').remove();}; this.src='34.jpeg';">
+                
+            </div><div class="photo-card" data-num="22" style="cursor: default;">
+                <img class="img-preview" src="22.jpeg" alt="Dettaglio arredo" onerror="this.onerror=function(){this.closest('.photo-card').remove();}; this.src='22.jpeg';">
+                
+            </div><div class="photo-card" data-num="33" style="cursor: default;">
+                <img class="img-preview" src="33.jpg" alt="Dettaglio arredo" onerror="this.onerror=function(){this.closest('.photo-card').remove();}; this.src='33.jpeg';">
+                
+            </div><div class="photo-card" data-num="36" style="cursor: default;">
+                <img class="img-preview" src="36.jpg" alt="Dettaglio arredo" onerror="this.onerror=function(){this.closest('.photo-card').remove();}; this.src='36.jpeg';">
+                
+            </div><div class="photo-card" data-num="37" style="cursor: default;">
+                <img class="img-preview" src="37.jpg" alt="Dettaglio arredo" onerror="this.onerror=function(){this.closest('.photo-card').remove();}; this.src='37.jpeg';">
+                
+            </div></div>
+
+        <h4 class="zone-subheader">💻 STUDIO &amp; TECH</h4>
+        <div class="grid-gallery" id="galleryStudioTech" data-zone="studio"><div class="photo-card" data-num="7" style="cursor: default;">
+                <img class="img-preview" src="7.jpeg" alt="Dettaglio arredo" onerror="this.onerror=function(){this.closest('.photo-card').remove();}; this.src='7.jpeg';">
+                
+            </div><div class="photo-card" data-num="10" style="cursor: default;">
+                <img class="img-preview" src="10.jpeg" alt="Dettaglio arredo" onerror="this.onerror=function(){this.closest('.photo-card').remove();}; this.src='10.jpeg';">
+                
+            </div><div class="photo-card" data-num="28" style="cursor: default;">
+                <img class="img-preview" src="28.jpg" alt="Dettaglio arredo" onerror="this.onerror=function(){this.closest('.photo-card').remove();}; this.src='28.jpeg';">
+                
+            </div><div class="photo-card" data-num="29" style="cursor: default;">
+                <img class="img-preview" src="29.jpg" alt="Dettaglio arredo" onerror="this.onerror=function(){this.closest('.photo-card').remove();}; this.src='29.jpeg';">
+                
+            </div><div class="photo-card" data-num="30" style="cursor: default;">
+                <img class="img-preview" src="30.jpg" alt="Dettaglio arredo" onerror="this.onerror=function(){this.closest('.photo-card').remove();}; this.src='30.jpeg';">
+                
+            </div><div class="photo-card" data-num="9" style="cursor: default;">
+                <img class="img-preview" src="9.jpeg" alt="Dettaglio arredo" onerror="this.onerror=function(){this.closest('.photo-card').remove();}; this.src='9.jpeg';">
+                
+            </div><div class="photo-card" data-num="12" style="cursor: default;">
+                <img class="img-preview" src="12.jpeg" alt="Dettaglio arredo" onerror="this.onerror=function(){this.closest('.photo-card').remove();}; this.src='12.jpeg';">
+                
+            </div><div class="photo-card" data-num="35" style="cursor: default;">
+                <img class="img-preview" src="35.jpg" alt="Dettaglio arredo" onerror="this.onerror=function(){this.closest('.photo-card').remove();}; this.src='35.jpeg';">
+                
+            </div><div class="photo-card" data-num="31" style="cursor: default;">
+                <img class="img-preview" src="31.jpg" alt="Dettaglio arredo" onerror="this.onerror=function(){this.closest('.photo-card').remove();}; this.src='31.jpeg';">
+                
+            </div></div>
+
+        <h4 class="zone-subheader">🛋️ LIVING &amp; ACCESSORIES</h4>
+        <div class="grid-gallery" id="galleryLiving" data-zone="living"><div class="photo-card" data-num="1" style="cursor: default;">
+                <img class="img-preview" src="1.jpeg" alt="Dettaglio arredo" onerror="this.onerror=function(){this.closest('.photo-card').remove();}; this.src='1.jpeg';">
+                
+            </div><div class="photo-card" data-num="3" style="cursor: default;">
+                <img class="img-preview" src="3.jpeg" alt="Dettaglio arredo" onerror="this.onerror=function(){this.closest('.photo-card').remove();}; this.src='3.jpeg';">
+                
+            </div><div class="photo-card" data-num="5" style="cursor: default;">
+                <img class="img-preview" src="5.jpeg" alt="Dettaglio arredo" onerror="this.onerror=function(){this.closest('.photo-card').remove();}; this.src='5.jpeg';">
+                
+            </div><div class="photo-card" data-num="11" style="cursor: default;">
+                <img class="img-preview" src="11.jpeg" alt="Dettaglio arredo" onerror="this.onerror=function(){this.closest('.photo-card').remove();}; this.src='11.jpeg';">
+                
+            </div><div class="photo-card" data-num="13" style="cursor: default;">
+                <img class="img-preview" src="13.jpeg" alt="Dettaglio arredo" onerror="this.onerror=function(){this.closest('.photo-card').remove();}; this.src='13.jpeg';">
+                
+            </div><div class="photo-card" data-num="14" style="cursor: default;">
+                <img class="img-preview" src="14.jpeg" alt="Dettaglio arredo" onerror="this.onerror=function(){this.closest('.photo-card').remove();}; this.src='14.jpeg';">
+                
+            </div><div class="photo-card" data-num="15" style="cursor: default;">
+                <img class="img-preview" src="15.jpg" alt="Dettaglio arredo" onerror="this.onerror=function(){this.closest('.photo-card').remove();}; this.src='15.jpeg';">
+                
+            </div><div class="photo-card" data-num="16" style="cursor: default;">
+                <img class="img-preview" src="16.jpg" alt="Dettaglio arredo" onerror="this.onerror=function(){this.closest('.photo-card').remove();}; this.src='16.jpeg';">
+                
+            </div><div class="photo-card" data-num="17" style="cursor: default;">
+                <img class="img-preview" src="17.jpg" alt="Dettaglio arredo" onerror="this.onerror=function(){this.closest('.photo-card').remove();}; this.src='17.jpeg';">
+                
+            </div><div class="photo-card" data-num="23" style="cursor: default;">
+                <img class="img-preview" src="23.jpg" alt="Dettaglio arredo" onerror="this.onerror=function(){this.closest('.photo-card').remove();}; this.src='23.jpeg';">
+                
+            </div><div class="photo-card" data-num="24" style="cursor: default;">
+                <img class="img-preview" src="24.jpg" alt="Dettaglio arredo" onerror="this.onerror=function(){this.closest('.photo-card').remove();}; this.src='24.jpeg';">
+                
+            </div><div class="photo-card" data-num="25" style="cursor: default;">
+                <img class="img-preview" src="25.jpg" alt="Dettaglio arredo" onerror="this.onerror=function(){this.closest('.photo-card').remove();}; this.src='25.jpeg';">
+                
+            </div><div class="photo-card" data-num="26" style="cursor: default;">
+                <img class="img-preview" src="26.jpg" alt="Dettaglio arredo" onerror="this.onerror=function(){this.closest('.photo-card').remove();}; this.src='26.jpeg';">
+                
+            </div><div class="photo-card" data-num="19" style="cursor: default;">
+                <img class="img-preview" src="19.jpg" alt="Dettaglio arredo" onerror="this.onerror=function(){this.closest('.photo-card').remove();}; this.src='19.jpeg';">
+                
+            </div><div class="photo-card" data-num="18" style="cursor: default;">
+                <img class="img-preview" src="18.jpg" alt="Dettaglio arredo" onerror="this.onerror=function(){this.closest('.photo-card').remove();}; this.src='18.jpeg';">
+                
+            </div><div class="photo-card" data-num="8" style="cursor: default;">
+                <img class="img-preview" src="8.jpeg" alt="Dettaglio arredo" onerror="this.onerror=function(){this.closest('.photo-card').remove();}; this.src='8.jpeg';">
+                
+            </div><div class="photo-card" data-num="27" style="cursor: default;">
+                <img class="img-preview" src="27.jpg" alt="Dettaglio arredo" onerror="this.onerror=function(){this.closest('.photo-card').remove();}; this.src='27.jpeg';">
+                
+            </div></div>
+
+        <!-- SEZIONE CONTATTI VENDITORE -->
+        <div class="contact-box">
+            <h3>Contatti del Venditore</h3>
+            <p style="margin: 6px 0; font-size: 1.15rem;"><strong>Maria Grazia Surdo</strong></p>
+            <p style="margin: 10px 0; color: #222; font-size: 1.1rem;">Cellulare / WhatsApp: <a href="tel:+393775480970" style="color: #0066cc; text-decoration: none; font-weight: bold;">+39 377 5480 970</a></p>
+            <a href="https://wa.me/393775480970" class="whatsapp-btn" target="_blank">💬 Scrivici su WhatsApp</a>
+        </div>
+    </div>
+
+    <div id="toast" class="toast" style="display: none;">Foto spostata nella zona selezionata</div>
+
+    <!-- FINESTRA INGRANDIMENTO FOTO (LIGHTBOX) -->
+    <div id="lightboxModal" class="lightbox-overlay" onclick="chiudiLightbox(event)">
+        <div class="lightbox-box">
+            <button type="button" class="lightbox-close" onclick="chiudiLightbox()">✕ Chiudi</button>
+            <img id="lightboxImg" class="lightbox-img" src="" alt="Dettaglio arredo">
+        </div>
+    </div>
+
+    <script>
+        function apriLightbox(imgEl) {
+            const modal = document.getElementById('lightboxModal');
+            const modalImg = document.getElementById('lightboxImg');
+            if (!imgEl || !imgEl.src || imgEl.style.display === 'none') return;
+            modalImg.src = imgEl.currentSrc || imgEl.src;
+            modal.style.display = 'flex';
+        }
+        function chiudiLightbox(e) {
+            const modal = document.getElementById('lightboxModal');
+            const modalImg = document.getElementById('lightboxImg');
+            if (!e || e.target === modal) {
+                modal.style.display = 'none';
+                modalImg.src = '';
+            }
+        }
+        document.addEventListener('click', function(e) {
+            const img = e.target.closest('.grid-gallery .photo-card img');
+            if (!img) return;
+            e.preventDefault();
+            e.stopPropagation();
+            apriLightbox(img);
+        });
+        document.addEventListener('keydown', function(e) {
+            const modal = document.getElementById('lightboxModal');
+            if (e.key === 'Escape' && modal && modal.style.display === 'flex') {
+                chiudiLightbox();
+            }
+        });
+                </script>
+
+
+</body></html>
