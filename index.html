@@ -355,7 +355,28 @@
                 padding: 0;
             }
         }
-    </style>
+@media (max-width: 600px) {
+            body {
+                padding: 12px;
+            }
+            .container {
+                padding: 16px;
+            }
+            .grid-gallery {
+                gap: 8px;
+                padding: 4px;
+            }
+            .photo-card {
+                padding: 6px;
+                justify-content: center;
+            }
+            .img-preview {
+                height: 110px;
+                width: 100%;
+                object-fit: contain;
+            }
+        }    
+</style>
 </head>
 <body>
     <div class="container">
