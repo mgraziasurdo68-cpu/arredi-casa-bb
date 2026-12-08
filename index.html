@@ -189,7 +189,7 @@
         }
         .grid-gallery {
             display: grid;
-           grid-template-columns: repeat(3, minmax(0, 1fr));
+            grid-template-columns: repeat(3, minmax(0, 1fr));
             gap: 15px;
             margin-top: 12px;
             margin-bottom: 25px;
@@ -204,7 +204,7 @@
             background-color: #fffdf5;
         }
         .photo-card {
-min-width: 0;
+            min-width: 0;
             background-color: #faf9f5;
             border: 1px solid #e9e4dc;
             border-radius: 8px;
@@ -221,14 +221,16 @@ min-width: 0;
             opacity: 0.7;
         }
         .img-preview {
- width: auto; max-width: 100%;  height: 220px;
-  object-fit: contain;
-  background-color: #f6f4ef;
-  border-radius: 6px;
-  display: block;
-  border: 1px solid #ddd;
-  cursor: zoom-in;
-               transition: transform 0.15s ease;
+            width: auto;
+            max-width: 100%;
+            height: 220px;
+            object-fit: contain;
+            background-color: #f6f4ef;
+            border-radius: 6px;
+            display: block;
+            border: 1px solid #ddd;
+            cursor: zoom-in;
+            transition: transform 0.15s ease;
         }
         .photo-card .img-preview:hover {
             transform: scale(1.02);
@@ -358,11 +360,10 @@ min-width: 0;
 <body>
     <div class="container">
         <!-- BARRA DI ORGANIZZAZIONE (VERRÀ RIMOSSA NEL FILE FINALE ESPORTATO) -->
-        
 
         <!-- BARRA SUPERIORE -->
         <div class="header-bar">
-            • LUXURY FURNITURE SALE – CASA PRIVATA &amp; B&amp;B
+- LUXURY FURNITURE SALE – CASA PRIVATA &amp; B&amp;B
         </div>
 
         <!-- BADGE TITOLO -->
@@ -411,7 +412,7 @@ min-width: 0;
             <p style="margin: 0; color: #555;">Intarsi realizzati a mano sulle ante degli armadi, delle scrivanie e nelle sedute classiche stile Thonet.</p>
         </div>
 
-       <!-- INVENTARIO -->
+        <!-- INVENTARIO -->
         <div class="section-header">
             <h3>INVENTARIO COMPLETO DEL LOTTO</h3>
         </div>
@@ -426,7 +427,7 @@ min-width: 0;
                 <li><strong>6x Reggivaligia:</strong> Pieghevoli in legno.</li>
                 <li><strong>2x Specchi:</strong> Da parete coordinati.</li>
             </ul>
-                  </div>
+        </div>
 
         <div class="content-card">
             <h4 style="color: #1a1a1a;">💻 STUDIO &amp; TECH</h4>
@@ -435,7 +436,8 @@ min-width: 0;
                 <li>Frigobar Electroline integrato.</li>
                 <li>Cassaforte digitale di sicurezza incorporata.</li>
             </ul>
-            
+        </div>
+
         <div class="content-card">
             <h4 style="color: #1a1a1a;">🛋️ LIVING &amp; ACCESSORIES</h4>
             <ul>
@@ -444,147 +446,154 @@ min-width: 0;
                 <li><strong>6x Sedie Thonet:</strong> Classiche.</li>
                 <li><strong>Lampada in Pietra Leccese:</strong> Lavorazione artigianale traforata.</li>
             </ul>
-                    </div>        <!-- GALLERIA FOTOGRAFICA SUDDIVISA PER ZONE -->
+        </div>
+
+        <!-- GALLERIA FOTOGRAFICA SUDDIVISA PER ZONE -->
         <div class="section-header" id="galleria">
             <h3>GALLERIA FOTOGRAFICA SUDDIVISA PER ZONE</h3>
         </div>
         <p style="color: #666; margin-bottom: 10px;">Esplora gli arredi organizzati per ambiente (clicca su qualsiasi foto per ingrandirla):</p>
 
         <h4 class="zone-subheader">🛌 ZONA NOTTE</h4>
-        <div class="grid-gallery" id="galleryZonaNotte" data-zone="notte"><div class="photo-card" data-num="2" style="cursor: default;">
+        <div class="grid-gallery" id="galleryZonaNotte" data-zone="notte">
+            <div class="photo-card" data-num="2" style="cursor: default;">
                 <img class="img-preview" src="2.jpeg" alt="Dettaglio arredo" onerror="this.onerror=function(){this.closest('.photo-card').remove();}; this.src='2.jpeg';">
-                
-            </div><div class="photo-card" data-num="4" style="cursor: default;">
+            </div>
+            <div class="photo-card" data-num="4" style="cursor: default;">
                 <img class="img-preview" src="4.jpeg" alt="Dettaglio arredo" onerror="this.onerror=function(){this.closest('.photo-card').remove();}; this.src='4.jpeg';">
-                
-            </div><div class="photo-card" data-num="6" style="cursor: default;">
+            </div>
+            <div class="photo-card" data-num="6" style="cursor: default;">
                 <img class="img-preview" src="6.jpeg" alt="Dettaglio arredo" onerror="this.onerror=function(){this.closest('.photo-card').remove();}; this.src='6.jpeg';">
-                
-            </div><div class="photo-card" data-num="20" style="cursor: default;">
+            </div>
+            <div class="photo-card" data-num="20" style="cursor: default;">
                 <img class="img-preview" src="20.jpeg" alt="Dettaglio arredo" onerror="this.onerror=function(){this.closest('.photo-card').remove();}; this.src='20.jpeg';">
-</div>
-              <div class="photo-card" data-num="new-studio-4" style="cursor: pointer;">
-  <img class="img-preview" src="image_ac1926.jpg" alt="Mobiletto con ante in paglia di Vienna" loading="lazy" onerror="this.closest('.photo-card').remove();">
-</div>  
-            </div><div class="photo-card" data-num="21" style="cursor: default;">
+            </div>
+            <div class="photo-card" data-num="new-studio-4" style="cursor: pointer;">
+                <img class="img-preview" src="image_ac1926.jpg" alt="Mobiletto con ante in paglia di Vienna" loading="lazy" onerror="this.closest('.photo-card').remove();">
+            </div>
+            <div class="photo-card" data-num="21" style="cursor: default;">
                 <img class="img-preview" src="21.jpeg" alt="Dettaglio arredo" onerror="this.onerror=function(){this.closest('.photo-card').remove();}; this.src='21.jpeg';">
-                
-            </div><div class="photo-card" data-num="32" style="cursor: default;">
+            </div>
+            <div class="photo-card" data-num="32" style="cursor: default;">
                 <img class="img-preview" src="32.jpg" alt="Dettaglio arredo" onerror="this.onerror=function(){this.closest('.photo-card').remove();}; this.src='32.jpeg';">
-                
-            </div><div class="photo-card" data-num="34" style="cursor: default;">
+            </div>
+            <div class="photo-card" data-num="34" style="cursor: default;">
                 <img class="img-preview" src="34.jpg" alt="Dettaglio arredo" onerror="this.onerror=function(){this.closest('.photo-card').remove();}; this.src='34.jpeg';">
-                
-            </div><div class="photo-card" data-num="22" style="cursor: default;">
+            </div>
+            <div class="photo-card" data-num="22" style="cursor: default;">
                 <img class="img-preview" src="22.jpeg" alt="Dettaglio arredo" onerror="this.onerror=function(){this.closest('.photo-card').remove();}; this.src='22.jpeg';">
-                
-            </div><div class="photo-card" data-num="33" style="cursor: default;">
+            </div>
+            <div class="photo-card" data-num="33" style="cursor: default;">
                 <img class="img-preview" src="33.jpg" alt="Dettaglio arredo" onerror="this.onerror=function(){this.closest('.photo-card').remove();}; this.src='33.jpeg';">
-                
-            </div><div class="photo-card" data-num="36" style="cursor: default;">
+            </div>
+            <div class="photo-card" data-num="36" style="cursor: default;">
                 <img class="img-preview" src="36.jpg" alt="Dettaglio arredo" onerror="this.onerror=function(){this.closest('.photo-card').remove();}; this.src='36.jpeg';">
-                
-            </div><div class="photo-card" data-num="37" style="cursor: default;">
+            </div>
+            <div class="photo-card" data-num="37" style="cursor: default;">
                 <img class="img-preview" src="37.jpg" alt="Dettaglio arredo" onerror="this.onerror=function(){this.closest('.photo-card').remove();}; this.src='37.jpeg';">
-                
-            </div><div class="photo-card" data-num="new-notte-1" style="cursor: pointer;">
-  <img class="img-preview" src="image_abc786.jpg" alt="Letti sommier con testata imbottita e comodini" loading="lazy" onerror="this.closest('.photo-card').remove();">
-</div><div class="photo-card" data-num="new-living-1" style="cursor: pointer;">
-  <img class="img-preview" src="image_ac197d.jpg" alt="Lampada in pietra leccese scolpita e traforata" loading="lazy" onerror="this.closest('.photo-card').remove();">
-</div></div>
+            </div>
+            <div class="photo-card" data-num="new-notte-1" style="cursor: pointer;">
+                <img class="img-preview" src="image_abc786.jpg" alt="Letti sommier con testata imbottita e comodini" loading="lazy" onerror="this.closest('.photo-card').remove();">
+            </div>
+            <div class="photo-card" data-num="new-living-1" style="cursor: pointer;">
+                <img class="img-preview" src="image_ac197d.jpg" alt="Lampada in pietra leccese scolpita e traforata" loading="lazy" onerror="this.closest('.photo-card').remove();">
+            </div>
+        </div>
 
         <h4 class="zone-subheader">💻 STUDIO &amp; TECH</h4>
-        <div class="grid-gallery" id="galleryStudioTech" data-zone="studio"><div class="photo-card" data-num="7" style="cursor: default;">
+        <div class="grid-gallery" id="galleryStudioTech" data-zone="studio">
+            <div class="photo-card" data-num="7" style="cursor: default;">
                 <img class="img-preview" src="7.jpeg" alt="Dettaglio arredo" onerror="this.onerror=function(){this.closest('.photo-card').remove();}; this.src='7.jpeg';">
-                
-            </div><div class="photo-card" data-num="10" style="cursor: default;">
+            </div>
+            <div class="photo-card" data-num="10" style="cursor: default;">
                 <img class="img-preview" src="10.jpeg" alt="Dettaglio arredo" onerror="this.onerror=function(){this.closest('.photo-card').remove();}; this.src='10.jpeg';">
-                
-            </div><div class="photo-card" data-num="28" style="cursor: default;">
+            </div>
+            <div class="photo-card" data-num="28" style="cursor: default;">
                 <img class="img-preview" src="28.jpg" alt="Dettaglio arredo" onerror="this.onerror=function(){this.closest('.photo-card').remove();}; this.src='28.jpeg';">
-                
-            </div><div class="photo-card" data-num="29" style="cursor: default;">
+            </div>
+            <div class="photo-card" data-num="29" style="cursor: default;">
                 <img class="img-preview" src="29.jpg" alt="Dettaglio arredo" onerror="this.onerror=function(){this.closest('.photo-card').remove();}; this.src='29.jpeg';">
-                
-            </div><div class="photo-card" data-num="30" style="cursor: default;">
+            </div>
+            <div class="photo-card" data-num="30" style="cursor: default;">
                 <img class="img-preview" src="30.jpg" alt="Dettaglio arredo" onerror="this.onerror=function(){this.closest('.photo-card').remove();}; this.src='30.jpeg';">
-                
-            </div><div class="photo-card" data-num="9" style="cursor: default;">
+            </div>
+            <div class="photo-card" data-num="9" style="cursor: default;">
                 <img class="img-preview" src="9.jpeg" alt="Dettaglio arredo" onerror="this.onerror=function(){this.closest('.photo-card').remove();}; this.src='9.jpeg';">
-                
-            </div><div class="photo-card" data-num="12" style="cursor: default;">
+            </div>
+            <div class="photo-card" data-num="12" style="cursor: default;">
                 <img class="img-preview" src="12.jpeg" alt="Dettaglio arredo" onerror="this.onerror=function(){this.closest('.photo-card').remove();}; this.src='12.jpeg';">
-                
-            </div><div class="photo-card" data-num="35" style="cursor: default;">
+            </div>
+            <div class="photo-card" data-num="35" style="cursor: default;">
                 <img class="img-preview" src="35.jpg" alt="Dettaglio arredo" onerror="this.onerror=function(){this.closest('.photo-card').remove();}; this.src='35.jpeg';">
-                
-            </div><div class="photo-card" data-num="31" style="cursor: default;">
+            </div>
+            <div class="photo-card" data-num="31" style="cursor: default;">
                 <img class="img-preview" src="31.jpg" alt="Dettaglio arredo" onerror="this.onerror=function(){this.closest('.photo-card').remove();}; this.src='31.jpeg';">
-                
-            </div><div class="photo-card" data-num="new-studio-1" style="cursor: pointer;">
-  <img class="img-preview" src="IMG_20250717_082127.jpg" alt="Mobile in paglia di Vienna con ante aperte e ripiani" loading="lazy" onerror="this.closest('.photo-card').remove();">
-</div>
-<div class="photo-card" data-num="new-studio-2" style="cursor: pointer;">
-  <img class="img-preview" src="IMG_20250717_082158.jpg" alt="Mobile in paglia di Vienna con ante chiuse e pomelli" loading="lazy" onerror="this.closest('.photo-card').remove();">
-</div>
-<div class="photo-card" data-num="new-studio-3" style="cursor: pointer;">
-  <img class="img-preview" src="image_abc72d.jpg" alt="Mobile in paglia di Vienna con frigobar Electroline" loading="lazy" onerror="this.closest('.photo-card').remove();">
-</div>
-</div>
+            </div>
+            <div class="photo-card" data-num="new-studio-1" style="cursor: pointer;">
+                <img class="img-preview" src="IMG_20250717_082127.jpg" alt="Mobile in paglia di Vienna con ante aperte e ripiani" loading="lazy" onerror="this.closest('.photo-card').remove();">
+            </div>
+            <div class="photo-card" data-num="new-studio-2" style="cursor: pointer;">
+                <img class="img-preview" src="IMG_20250717_082158.jpg" alt="Mobile in paglia di Vienna con ante chiuse e pomelli" loading="lazy" onerror="this.closest('.photo-card').remove();">
+            </div>
+            <div class="photo-card" data-num="new-studio-3" style="cursor: pointer;">
+                <img class="img-preview" src="image_abc72d.jpg" alt="Mobile in paglia di Vienna con frigobar Electroline" loading="lazy" onerror="this.closest('.photo-card').remove();">
+            </div>
+        </div>
 
         <h4 class="zone-subheader">🛋️ LIVING &amp; ACCESSORIES</h4>
-        <div class="grid-gallery" id="galleryLiving" data-zone="living"><div class="photo-card" data-num="1" style="cursor: default;">
+        <div class="grid-gallery" id="galleryLiving" data-zone="living">
+            <div class="photo-card" data-num="1" style="cursor: default;">
                 <img class="img-preview" src="1.jpeg" alt="Dettaglio arredo" onerror="this.onerror=function(){this.closest('.photo-card').remove();}; this.src='1.jpeg';">
-                
-            </div><div class="photo-card" data-num="3" style="cursor: default;">
+            </div>
+            <div class="photo-card" data-num="3" style="cursor: default;">
                 <img class="img-preview" src="3.jpeg" alt="Dettaglio arredo" onerror="this.onerror=function(){this.closest('.photo-card').remove();}; this.src='3.jpeg';">
-                
-            </div><div class="photo-card" data-num="5" style="cursor: default;">
+            </div>
+            <div class="photo-card" data-num="5" style="cursor: default;">
                 <img class="img-preview" src="5.jpeg" alt="Dettaglio arredo" onerror="this.onerror=function(){this.closest('.photo-card').remove();}; this.src='5.jpeg';">
-                
-            </div><div class="photo-card" data-num="11" style="cursor: default;">
+            </div>
+            <div class="photo-card" data-num="11" style="cursor: default;">
                 <img class="img-preview" src="11.jpeg" alt="Dettaglio arredo" onerror="this.onerror=function(){this.closest('.photo-card').remove();}; this.src='11.jpeg';">
-                
-            </div><div class="photo-card" data-num="13" style="cursor: default;">
+            </div>
+            <div class="photo-card" data-num="13" style="cursor: default;">
                 <img class="img-preview" src="13.jpeg" alt="Dettaglio arredo" onerror="this.onerror=function(){this.closest('.photo-card').remove();}; this.src='13.jpeg';">
-                
-            </div><div class="photo-card" data-num="14" style="cursor: default;">
+            </div>
+            <div class="photo-card" data-num="14" style="cursor: default;">
                 <img class="img-preview" src="14.jpeg" alt="Dettaglio arredo" onerror="this.onerror=function(){this.closest('.photo-card').remove();}; this.src='14.jpeg';">
-                
-            </div><div class="photo-card" data-num="15" style="cursor: default;">
+            </div>
+            <div class="photo-card" data-num="15" style="cursor: default;">
                 <img class="img-preview" src="15.jpg" alt="Dettaglio arredo" onerror="this.onerror=function(){this.closest('.photo-card').remove();}; this.src='15.jpeg';">
-                
-            </div><div class="photo-card" data-num="16" style="cursor: default;">
+            </div>
+            <div class="photo-card" data-num="16" style="cursor: default;">
                 <img class="img-preview" src="16.jpg" alt="Dettaglio arredo" onerror="this.onerror=function(){this.closest('.photo-card').remove();}; this.src='16.jpeg';">
-                
-            </div><div class="photo-card" data-num="17" style="cursor: default;">
+            </div>
+            <div class="photo-card" data-num="17" style="cursor: default;">
                 <img class="img-preview" src="17.jpg" alt="Dettaglio arredo" onerror="this.onerror=function(){this.closest('.photo-card').remove();}; this.src='17.jpeg';">
-                
-            </div><div class="photo-card" data-num="23" style="cursor: default;">
+            </div>
+            <div class="photo-card" data-num="23" style="cursor: default;">
                 <img class="img-preview" src="23.jpg" alt="Dettaglio arredo" onerror="this.onerror=function(){this.closest('.photo-card').remove();}; this.src='23.jpeg';">
-                
-            </div><div class="photo-card" data-num="24" style="cursor: default;">
+            </div>
+            <div class="photo-card" data-num="24" style="cursor: default;">
                 <img class="img-preview" src="24.jpg" alt="Dettaglio arredo" onerror="this.onerror=function(){this.closest('.photo-card').remove();}; this.src='24.jpeg';">
-                
-            </div><div class="photo-card" data-num="25" style="cursor: default;">
+            </div>
+            <div class="photo-card" data-num="25" style="cursor: default;">
                 <img class="img-preview" src="25.jpg" alt="Dettaglio arredo" onerror="this.onerror=function(){this.closest('.photo-card').remove();}; this.src='25.jpeg';">
-                
-            </div><div class="photo-card" data-num="26" style="cursor: default;">
+            </div>
+            <div class="photo-card" data-num="26" style="cursor: default;">
                 <img class="img-preview" src="26.jpg" alt="Dettaglio arredo" onerror="this.onerror=function(){this.closest('.photo-card').remove();}; this.src='26.jpeg';">
-                
-            </div><div class="photo-card" data-num="19" style="cursor: default;">
+            </div>
+            <div class="photo-card" data-num="19" style="cursor: default;">
                 <img class="img-preview" src="19.jpg" alt="Dettaglio arredo" onerror="this.onerror=function(){this.closest('.photo-card').remove();}; this.src='19.jpeg';">
-                
-            </div><div class="photo-card" data-num="18" style="cursor: default;">
+            </div>
+            <div class="photo-card" data-num="18" style="cursor: default;">
                 <img class="img-preview" src="18.jpg" alt="Dettaglio arredo" onerror="this.onerror=function(){this.closest('.photo-card').remove();}; this.src='18.jpeg';">
-                
-            </div><div class="photo-card" data-num="8" style="cursor: default;">
+            </div>
+            <div class="photo-card" data-num="8" style="cursor: default;">
                 <img class="img-preview" src="8.jpeg" alt="Dettaglio arredo" onerror="this.onerror=function(){this.closest('.photo-card').remove();}; this.src='8.jpeg';">
-                
-            </div><div class="photo-card" data-num="27" style="cursor: default;">
+            </div>
+            <div class="photo-card" data-num="27" style="cursor: default;">
                 <img class="img-preview" src="27.jpg" alt="Dettaglio arredo" onerror="this.onerror=function(){this.closest('.photo-card').remove();}; this.src='27.jpeg';">
-                
-            </div></div>
+            </div>
+        </div>
 
         <!-- SEZIONE CONTATTI VENDITORE -->
         <div class="contact-box">
@@ -634,7 +643,5 @@ min-width: 0;
                 chiudiLightbox();
             }
         });
-                </script>
-
-
+    </script>
 </body></html>
