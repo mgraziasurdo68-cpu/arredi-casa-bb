@@ -189,7 +189,7 @@
         }
         .grid-gallery {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+           grid-template-columns: repeat(3, minmax(0, 1fr));
             gap: 15px;
             margin-top: 12px;
             margin-bottom: 25px;
@@ -204,6 +204,7 @@
             background-color: #fffdf5;
         }
         .photo-card {
+min-width: 0;
             background-color: #faf9f5;
             border: 1px solid #e9e4dc;
             border-radius: 8px;
