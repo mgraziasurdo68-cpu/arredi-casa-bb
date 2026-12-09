@@ -533,7 +533,7 @@
                 <img class="img-preview" src="image_abc786.jpg" alt="Letti sommier con testata imbottita e comodini" loading="lazy" onerror="this.closest('.photo-card').remove();">
             </div>
             <div class="photo-card" data-num="new-notte-2" style="cursor: pointer;">
-                <img class="img-preview" src="IMG_1344.jpg" alt="Lampada da comodino traforata in pietra leccese" loading="lazy" onerror="this.closest('.photo-card').remove();">
+                <img class="img-preview" src="IMG_1344.jpeg" alt="Lampada da comodino traforata in pietra leccese" loading="lazy" onerror="this.closest('.photo-card').remove();">
             </div>
             <div class="photo-card" data-num="new-notte-3" style="cursor: pointer;">
                 <img class="img-preview" src="IMG_1344_2.jpg" alt="Lampada da comodino traforata in pietra leccese" loading="lazy" onerror="this.closest('.photo-card').remove();">
@@ -671,3 +671,25 @@
             modal.style.display = 'flex';
         }
         function chiudiLightbox(e) {
+            const modal = document.getElementById('lightboxModal');
+            const modalImg = document.getElementById('lightboxImg');
+            if (!e || e.target === modal) {
+                modal.style.display = 'none';
+                modalImg.src = '';
+            }
+        }
+        document.addEventListener('click', function(e) {
+            const img = e.target.closest('.grid-gallery .photo-card img');
+            if (!img) return;
+            e.preventDefault();
+            e.stopPropagation();
+            apriLightbox(img);
+        });
+        document.addEventListener('keydown', function(e) {
+            const modal = document.getElementById('lightboxModal');
+            if (e.key === 'Escape' && modal && modal.style.display === 'flex') {
+                chiudiLightbox();
+            }
+        });
+    </script>
+</body></html>
