@@ -355,6 +355,63 @@
             background: #111;
             display: block;
             margin: 0 auto;
+            touch-action: pan-y;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+        .lightbox-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 52px;
+            height: 52px;
+            border: none;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.92);
+            color: #1a1a1a;
+            font-size: 2rem;
+            line-height: 1;
+            font-weight: bold;
+            cursor: pointer;
+            z-index: 2;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.35);
+        }
+        .lightbox-prev { left: 14px; }
+        .lightbox-next { right: 14px; }
+        .lightbox-counter {
+            position: absolute;
+            top: 18px;
+            left: 18px;
+            background: rgba(0,0,0,0.65);
+            color: #fff;
+            border-radius: 999px;
+            padding: 6px 12px;
+            font-size: 0.95rem;
+            font-weight: bold;
+            z-index: 2;
+        }
+        .lightbox-hint {
+            position: absolute;
+            left: 50%;
+            bottom: 16px;
+            transform: translateX(-50%);
+            background: rgba(0,0,0,0.65);
+            color: #fff;
+            border-radius: 999px;
+            padding: 6px 14px;
+            font-size: 0.9rem;
+            white-space: nowrap;
+            z-index: 2;
+        }
+        @media (max-width: 600px) {
+            .lightbox-nav {
+                width: 46px;
+                height: 46px;
+                font-size: 1.8rem;
+            }
+            .lightbox-prev { left: 8px; }
+            .lightbox-next { right: 8px; }
+            .lightbox-img { max-width: 96vw; }
         }
         @media print {
             .admin-toolbar, .move-controls, .lightbox-overlay {
@@ -495,7 +552,7 @@
         <div class="section-header" id="galleria">
             <h3>GALLERIA FOTOGRAFICA SUDDIVISA PER ZONE</h3>
         </div>
-        <p style="color: #666; margin-bottom: 10px;">Esplora gli arredi organizzati per ambiente (clicca su qualsiasi foto per ingrandirla):</p>
+        <p style="color: #666; margin-bottom: 10px;">Esplora gli arredi organizzati per ambiente (tocca una foto per ingrandirla, poi scorri a destra o sinistra per vedere le altre):</p>
 
         <h4 class="zone-subheader">🛌 ZONA NOTTE</h4>
         <div class="grid-gallery" id="galleryZonaNotte" data-zone="notte">
@@ -666,19 +723,55 @@
 
     <!-- FINESTRA INGRANDIMENTO FOTO (LIGHTBOX) -->
     <div id="lightboxModal" class="lightbox-overlay" onclick="chiudiLightbox(event)">
+        <div id="lightboxCounter" class="lightbox-counter"></div>
+        <button type="button" class="lightbox-nav lightbox-prev" aria-label="Foto precedente" onclick="cambiaFoto(-1, event)">‹</button>
         <div class="lightbox-box">
             <button type="button" class="lightbox-close" onclick="chiudiLightbox()">✕ Chiudi</button>
-            <img id="lightboxImg" class="lightbox-img" src="" alt="Dettaglio arredo">
+            <img id="lightboxImg" class="lightbox-img" src="" alt="Dettaglio arredo" draggable="false">
         </div>
+        <button type="button" class="lightbox-nav lightbox-next" aria-label="Foto successiva" onclick="cambiaFoto(1, event)">›</button>
+        <div class="lightbox-hint">Scorri o usa le frecce</div>
     </div>
 
     <script>
+        let fotoGalleria = [];
+        let indiceFotoCorrente = 0;
+        let toccoInizioX = null;
+        let toccoInizioY = null;
+
+        function aggiornaFotoGalleria() {
+            fotoGalleria = Array.from(document.querySelectorAll('.grid-gallery .photo-card img'))
+                .filter(function(img) {
+                    return img.src && img.style.display !== 'none' && img.closest('.photo-card');
+                });
+            return fotoGalleria;
+        }
+        function mostraFoto(indice) {
+            const modalImg = document.getElementById('lightboxImg');
+            const counter = document.getElementById('lightboxCounter');
+            if (!fotoGalleria.length) aggiornaFotoGalleria();
+            if (!fotoGalleria.length) return;
+            indiceFotoCorrente = (indice + fotoGalleria.length) % fotoGalleria.length;
+            const imgEl = fotoGalleria[indiceFotoCorrente];
+            modalImg.src = imgEl.currentSrc || imgEl.src;
+            modalImg.alt = imgEl.alt || 'Dettaglio arredo';
+            counter.textContent = (indiceFotoCorrente + 1) + ' / ' + fotoGalleria.length;
+        }
+        function cambiaFoto(direzione, e) {
+            if (e) {
+                e.preventDefault();
+                e.stopPropagation();
+            }
+            mostraFoto(indiceFotoCorrente + direzione);
+        }
         function apriLightbox(imgEl) {
             const modal = document.getElementById('lightboxModal');
-            const modalImg = document.getElementById('lightboxImg');
             if (!imgEl || !imgEl.src || imgEl.style.display === 'none') return;
-            modalImg.src = imgEl.currentSrc || imgEl.src;
+            aggiornaFotoGalleria();
+            const indice = fotoGalleria.indexOf(imgEl);
             modal.style.display = 'flex';
+            document.body.style.overflow = 'hidden';
+            mostraFoto(indice >= 0 ? indice : 0);
         }
         function chiudiLightbox(e) {
             const modal = document.getElementById('lightboxModal');
@@ -686,6 +779,7 @@
             if (!e || e.target === modal) {
                 modal.style.display = 'none';
                 modalImg.src = '';
+                document.body.style.overflow = '';
             }
         }
         document.addEventListener('click', function(e) {
@@ -697,11 +791,27 @@
         });
         document.addEventListener('keydown', function(e) {
             const modal = document.getElementById('lightboxModal');
-            if (e.key === 'Escape' && modal && modal.style.display === 'flex') {
-                chiudiLightbox();
-            }
+            if (!modal || modal.style.display !== 'flex') return;
+            if (e.key === 'Escape') chiudiLightbox();
+            if (e.key === 'ArrowLeft') cambiaFoto(-1, e);
+            if (e.key === 'ArrowRight') cambiaFoto(1, e);
         });
-                </script>
+        const lightboxModal = document.getElementById('lightboxModal');
+        lightboxModal.addEventListener('touchstart', function(e) {
+            if (!e.changedTouches.length) return;
+            toccoInizioX = e.changedTouches[0].clientX;
+            toccoInizioY = e.changedTouches[0].clientY;
+        }, { passive: true });
+        lightboxModal.addEventListener('touchend', function(e) {
+            if (toccoInizioX === null || !e.changedTouches.length) return;
+            const deltaX = e.changedTouches[0].clientX - toccoInizioX;
+            const deltaY = e.changedTouches[0].clientY - toccoInizioY;
+            toccoInizioX = null;
+            toccoInizioY = null;
+            if (Math.abs(deltaX) < 40 || Math.abs(deltaX) <= Math.abs(deltaY)) return;
+            cambiaFoto(deltaX < 0 ? 1 : -1, e);
+        }, { passive: true });
+    </script>
 
 
 </body></html>
